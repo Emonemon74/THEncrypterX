@@ -88,7 +88,8 @@ def generate_salt() -> bytes:
     never produces the same key twice.
     """
     # os.urandom reads the kernel's CSPRNG: safe for keys and salts.
-    return os.urandom(SALT_LEN)
+    salt = os.urandom(SALT_LEN)
+    return salt
 
 
 def derive_master_key(password: str, salt: bytes, params: Argon2Params) -> bytes:
