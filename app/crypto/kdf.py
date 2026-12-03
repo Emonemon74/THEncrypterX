@@ -82,7 +82,11 @@ def default_params() -> Argon2Params:
 
 
 def generate_salt() -> bytes:
-    """Return a fresh random 16-byte salt. Not secret; stored in the header."""
+    """Return a fresh random 16-byte salt from the OS CSPRNG.
+
+    Not secret; stored in the header. A new salt per file means the same password
+    never produces the same key twice.
+    """
     return os.urandom(SALT_LEN)
 
 
