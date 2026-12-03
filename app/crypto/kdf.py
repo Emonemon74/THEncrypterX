@@ -87,6 +87,7 @@ def generate_salt() -> bytes:
     Not secret; stored in the header. A new salt per file means the same password
     never produces the same key twice.
     """
+    # os.urandom reads the kernel's CSPRNG: safe for keys and salts.
     return os.urandom(SALT_LEN)
 
 
